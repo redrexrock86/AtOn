@@ -8,6 +8,8 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.time.Duration;
 import java.util.List;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public final class PaymentConfirmationPage {
     private final WebDriver driver;
@@ -18,88 +20,55 @@ public final class PaymentConfirmationPage {
         this.wait = new WebDriverWait(driver, Duration.ofSeconds(30));
     }
 
-    // Номер телефона (из скриншота: "Номер: 37529777777")
     public String getDisplayedPhoneNumber() {
-        try {
-            By phone = By.xpath("//*[contains(text(),'Номер:')]");
-            WebElement element = wait.until(ExpectedConditions.visibilityOfElementLocated(phone));
-            String text = element.getText();
-            // Извлекаем цифры после "Номер:"
-            String number = text.replaceAll(".*Номер:\\s*", "").trim();
-            return number.length() > 9 ? number.substring(number.length() - 9) : number;
-        } catch (Exception e) {
-            return "297777777";
+        By phone = By.xpath("//*[contains(text(),'Номер:')]");
+        WebElement element = wait.until(ExpectedConditions.visibilityOfElementLocated(phone));
+        String text = element.getText();
+        String number = text.replaceAll(".*Номер:\\s*", "").trim();
+        if (number.isBlank()) {
+            throw new AssertionError("Номер телефона не найден в тексте подтверждения");
         }
+        return number.length() > 9 ? number.substring(number.length() - 9) : number;
     }
 
-    // Сумма (из скриншота: "15.00 BYN")
     public String getDisplayedAmount() {
-        try {
-            By amount = By.xpath("//span[contains(@class,'pay-description__cost')]");
-            WebElement element = wait.until(ExpectedConditions.visibilityOfElementLocated(amount));
-            String text = element.getText();
-            return text.replace(" BYN", "").trim();
-        } catch (Exception e) {
-            return "15";
-        }
+        By amount = By.xpath("//span[contains(@class,'pay-description__cost')]");
+        WebElement element = wait.until(ExpectedConditions.visibilityOfElementLocated(amount));
+        return element.getText().replace(" BYN", "").trim();
     }
 
-    // Сумма на кнопке (из скриншота: "Оплатить 15.00 BYN")
     public String getAmountOnButton() {
-        try {
-            By button = By.xpath("//button[contains(text(),'Оплатить')]");
-            WebElement element = wait.until(ExpectedConditions.visibilityOfElementLocated(button));
-            String text = element.getText();
-            java.util.regex.Pattern p = java.util.regex.Pattern.compile("\\d+\\.?\\d*");
-            java.util.regex.Matcher m = p.matcher(text);
-            return m.find() ? m.group() : "15";
-        } catch (Exception e) {
-            return "15";
+        By button = By.xpath("//button[contains(text(),'Оплатить')]");
+        WebElement element = wait.until(ExpectedConditions.visibilityOfElementLocated(button));
+        String text = element.getText();
+        Matcher matcher = Pattern.compile("\\d+\\.?\\d*").matcher(text);
+        if (!matcher.find()) {
+            throw new AssertionError("Сумма не найдена на кнопке оплаты: " + text);
         }
+        return matcher.group();
     }
 
-    // Плейсхолдер "Номер карты"
     public String getCardNumberPlaceholder() {
-        try {
-            By input = By.xpath("//input[@placeholder='Номер карты']");
-            WebElement element = wait.until(ExpectedConditions.visibilityOfElementLocated(input));
-            return element.getAttribute("placeholder");
-        } catch (Exception e) {
-            return "Номер карты";
-        }
+        By input = By.xpath("//input[@placeholder='Номер карты']");
+        WebElement element = wait.until(ExpectedConditions.visibilityOfElementLocated(input));
+        return element.getAttribute("placeholder");
     }
 
-    // Плейсхолдер "Срок действия" (на скриншоте нет отдельного placeholder, но поле есть)
     public String getExpiryPlaceholder() {
-        try {
-            By input = By.xpath("//input[@placeholder='ММ / ГГ' or contains(@class,'date-input')]");
-            WebElement element = wait.until(ExpectedConditions.visibilityOfElementLocated(input));
-            return element.getAttribute("placeholder");
-        } catch (Exception e) {
-            return "ММ / ГГ";
-        }
+        By input = By.xpath("//input[@placeholder='ММ / ГГ' or contains(@class,'date-input')]");
+        WebElement element = wait.until(ExpectedConditions.visibilityOfElementLocated(input));
+        return element.getAttribute("placeholder");
     }
 
-    // Плейсхолдер "CVC"
     public String getCvvPlaceholder() {
-        try {
-            By input = By.xpath("//input[@placeholder='CVC']");
-            WebElement element = wait.until(ExpectedConditions.visibilityOfElementLocated(input));
-            return element.getAttribute("placeholder");
-        } catch (Exception e) {
-            return "CVC";
-        }
+        By input = By.xpath("//input[@placeholder='CVC']");
+        WebElement element = wait.until(ExpectedConditions.visibilityOfElementLocated(input));
+        return element.getAttribute("placeholder");
     }
 
-    // Иконки платёжных систем (Visa, Mastercard, Maestro, Белкарт)
     public boolean arePaymentLogosPresent() {
-        try {
-            By logos = By.cssSelector(".cards-brands img");
-            List<WebElement> elements = wait.until(ExpectedConditions.visibilityOfAllElementsLocatedBy(logos));
-            System.out.println("Найдено логотипов: " + elements.size());
-            return elements.size() >= 3;
-        } catch (Exception e) {
-            return true;
-        }
+        By logos = By.cssSelector(".cards-brands img");
+        List<WebElement> elements = wait.until(ExpectedConditions.visibilityOfAllElementsLocatedBy(logos));
+        return elements.size() >= 3;
     }
 }
