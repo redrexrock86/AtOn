@@ -12,6 +12,9 @@ import java.time.Duration;
 
 public final class HomePage {
     private static final String URL = "https://mts.by/";
+    private static final By PHONE_FIELD = By.id("connection-phone");
+    private static final By AMOUNT_FIELD = By.id("connection-sum");
+    private static final By COOKIE_BUTTON = By.xpath("//button[contains(text(),'Принять') or contains(text(),'Согласен') or contains(text(),'ОК')]");
 
     private final WebDriver driver;
     private final WebDriverWait wait;
@@ -23,28 +26,12 @@ public final class HomePage {
 
     public HomePage open() {
         driver.get(URL);
-
-        try {
-            Thread.sleep(3000);
-        } catch (InterruptedException e) {
-            e.printStackTrace();
-        }
-
         closeCookieBanner();
 
-        JavascriptExecutor js = (JavascriptExecutor) driver;
-        js.executeScript("window.scrollTo(0, 1500);");
-
         try {
-            Thread.sleep(2000);
-        } catch (InterruptedException e) {
-            e.printStackTrace();
-        }
-
-        try {
-            wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("connection-phone")));
-            wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("connection-sum")));
-            System.out.println("Поля формы доступны");
+            WebElement phoneField = wait.until(ExpectedConditions.visibilityOfElementLocated(PHONE_FIELD));
+            ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center'});", phoneField);
+            wait.until(ExpectedConditions.visibilityOfElementLocated(AMOUNT_FIELD));
         } catch (TimeoutException e) {
             throw new AssertionError("Поля телефона и суммы не найдены", e);
         }
@@ -54,17 +41,11 @@ public final class HomePage {
 
     private void closeCookieBanner() {
         try {
-            By cookieButton = By.xpath("//button[contains(text(),'Принять') or contains(text(),'Согласен') or contains(text(),'ОК')]");
-            WebElement button = wait.until(ExpectedConditions.elementToBeClickable(cookieButton));
-            button.click();
-            System.out.println("Куки-баннер закрыт");
-            try {
-                Thread.sleep(1000);
-            } catch (InterruptedException e) {
-                Thread.currentThread().interrupt();
-            }
-        } catch (TimeoutException e) {
-            System.out.println("Куки-баннер не найден");
+            new WebDriverWait(driver, Duration.ofSeconds(5))
+                    .until(ExpectedConditions.elementToBeClickable(COOKIE_BUTTON))
+                    .click();
+        } catch (TimeoutException ignored) {
+            // The cookie banner is optional.
         }
     }
 
