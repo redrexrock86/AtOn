@@ -32,7 +32,6 @@ public final class HomePage {
 
         closeCookieBanner();
 
-        // Прокручиваем к блоку
         JavascriptExecutor js = (JavascriptExecutor) driver;
         js.executeScript("window.scrollTo(0, 1500);");
 
@@ -42,13 +41,12 @@ public final class HomePage {
             e.printStackTrace();
         }
 
-        // Ждём, пока поля станут доступны
         try {
             wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("connection-phone")));
             wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("connection-sum")));
             System.out.println("Поля формы доступны");
-        } catch (Exception e) {
-            System.out.println("Поля формы НЕ найдены!");
+        } catch (TimeoutException e) {
+            throw new AssertionError("Поля телефона и суммы не найдены", e);
         }
 
         return this;
@@ -60,7 +58,11 @@ public final class HomePage {
             WebElement button = wait.until(ExpectedConditions.elementToBeClickable(cookieButton));
             button.click();
             System.out.println("Куки-баннер закрыт");
-            try { Thread.sleep(1000); } catch (InterruptedException e) {}
+            try {
+                Thread.sleep(1000);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
         } catch (TimeoutException e) {
             System.out.println("Куки-баннер не найден");
         }
