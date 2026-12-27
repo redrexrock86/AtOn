@@ -1,45 +1,16 @@
-# AtOn
+# AtOn — каталог учебных работ
 
-В репозитории лежат отдельные учебные работы по Java и тестированию. Этот README описывает default branch `main`; другие ветки содержат отдельные задания и тесты.
+Ветка `main` — точка входа и оглавление репозитория. Код каждого задания находится в отдельной ветке. Эти ветки содержат разные учебные работы и тестовые проекты, а не одно приложение, которое последовательно развивается от `Lon_1` к следующим заданиям.
 
-Пример UI-автоматизации блока онлайн-пополнения на сайте MTS.by находится в ветке [Lon_11](https://github.com/redrexrock86/AtOn/tree/Lon_11). Состав проверок и инструкции по запуску — в [README этой ветки](https://github.com/redrexrock86/AtOn/blob/Lon_11/README.md).
+## Задания по Java
 
-## Ветка `main`
+- [Lon_1](https://github.com/redrexrock86/AtOn/tree/Lon_1) — 14 упражнений по основам Java (`Task1`–`Task14`). В [README ветки](https://github.com/redrexrock86/AtOn/blob/Lon_1/README.md) есть требования и команды запуска.
+- [Lon_2](https://github.com/redrexrock86/AtOn/tree/Lon_2), [Lon_3](https://github.com/redrexrock86/AtOn/tree/Lon_3), [Lon_3.2](https://github.com/redrexrock86/AtOn/tree/Lon_3.2), [Lon_4](https://github.com/redrexrock86/AtOn/tree/Lon_4) и [Lon_5](https://github.com/redrexrock86/AtOn/tree/Lon_5) — отдельные Java-работы. В их файлах есть примеры с `Product`, `Animal`/`Cat`/`Dog`, геометрическими фигурами, исключениями для массивов, `PhoneBook` и `StudentService`.
 
-Набор из 14 небольших упражнений по основам Java. Каждое задание находится в отдельном классе `Task1`–`Task14` и имеет собственный метод `main`.
+## Тестовые задания
 
-- Условия, сравнение чисел и вывод результата.
-- Методы с параметрами и булевым результатом.
-- Проверка високосного года.
-- Циклы, заполнение и изменение массивов.
-- Создание двумерного массива с единицами на главной диагонали.
-
-## Другие ветки
-
-- `Lon_2`, `Lon_3`, `Lon_3.2`, `Lon_4`, `Lon_5` — отдельные Java-работы. Среди файлов видны примеры с `Product`, `Animal`/`Cat`/`Dog`, геометрическими фигурами, исключениями для массивов, `PhoneBook` и `StudentService`.
-- `L_7_junit_5` — тесты JUnit Jupiter для арифметики, факториала, сравнения чисел и площади треугольника.
-- `Le_7_testing` — тесты TestNG для арифметики, факториала, сравнения чисел и площади треугольника.
-- `L_8-(Request-Methods)` — тестовые классы REST Assured для GET, POST, PUT, PATCH и DELETE запросов к Postman Echo.
-- `Lon_9` — тестовые классы для ссылки, заголовка блока, кнопки продолжения и платёжных логотипов в пакете `by.mts.tests`.
-- `Lon_10` и `Lon_11` — ветки с `FullPaymentBlockTest`; в `Lon_11` также есть тест сценария формы оплаты и подтверждающего окна.
-
-## Требования для `main`
-
-- JDK 11 или новее.
-- Установленный Apache Maven.
-
-## Сборка `main`
-
-```bash
-mvn clean compile
-```
-
-## Запуск задания `main`
-
-Например, для проверки високосного года:
-
-```bash
-java -cp target/classes Task9
-```
-
-Остальные задания запускаются аналогично: замените `Task9` на нужный класс, например `Task1` или `Task14`. Исходники упражнений находятся в `src/main/java`. Maven настроен на Java 11 в `pom.xml`.
+- [L_7_junit_5](https://github.com/redrexrock86/AtOn/tree/L_7_junit_5) — тесты JUnit Jupiter для арифметики, факториала, сравнения чисел и площади треугольника.
+- [Le_7_testing](https://github.com/redrexrock86/AtOn/tree/Le_7_testing) — аналогичные по темам тесты на TestNG.
+- [L_8-(Request-Methods)](https://github.com/redrexrock86/AtOn/tree/L_8-(Request-Methods)) — тесты REST Assured для GET, POST, PUT, PATCH и DELETE запросов к Postman Echo.
+- [Lon_9](https://github.com/redrexrock86/AtOn/tree/Lon_9) — UI-тесты элементов страницы оплаты MTS.by.
+- [Lon_10](https://github.com/redrexrock86/AtOn/tree/Lon_10) и [Lon_11](https://github.com/redrexrock86/AtOn/tree/Lon_11) — UI-тесты блока оплаты MTS.by; в `Lon_11` также есть сценарий заполнения формы и проверки окна подтверждения. Инструкции `Lon_11` находятся в [README ветки](https://github.com/redrexrock86/AtOn/blob/Lon_11/README.md).
