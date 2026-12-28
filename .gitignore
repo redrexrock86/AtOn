@@ -1,0 +1,17 @@
+# Maven and Gradle
+target/
+build/
+.gradle/
+
+# Compiled Java and generated output
+*.class
+out/
+
+# IDE files
+.idea/
+*.iml
+.vscode/
+
+# Operating system files
+.DS_Store
+Thumbs.db
